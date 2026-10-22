@@ -29,6 +29,12 @@ public class AB_Patrol : StateMachineBehaviour
         {
             ChooseAction(animator);
         }
+
+        //Si detecta un objeto peligroso en algun moment, pasa al estado Run Away
+        if (npc.DetectDanger())
+        {
+            animator.SetBool("IsRunningAway", true);
+        }
     }
 
     void ChooseAction(Animator animator)

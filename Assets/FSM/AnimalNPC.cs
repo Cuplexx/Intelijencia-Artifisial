@@ -17,6 +17,11 @@ public class AnimalNPC : MonoBehaviour
     public float detectionRange = 4f;
     //Capas que considera como objetos peligrosos
     public LayerMask dangerLayers;
+    //Distancia a la uqe huye cuando escapa de un peligro
+    public float runAwayDistance = 6;
+    //Ángulo con el que modificará la dirección de huida (aleatoriamente)
+    [Range(0,110)]
+    public float runAwayAngle = 90;
 
 
     private void Start()
