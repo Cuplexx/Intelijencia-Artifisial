@@ -15,6 +15,7 @@ public class AB_RunAway : StateMachineBehaviour
         if(Random.Range(1, 11) <= 2)
         {
             animator.SetBool("IsPooing", true);
+            return;
         }
         //Huir en cuanto entra en este estado
         destination = GetRunawayPosition(animator);
@@ -42,28 +43,34 @@ public class AB_RunAway : StateMachineBehaviour
             }
         }
 }
-//}
+    //}
 
-// OnStateExit is called when a transition ends and the state machine finishes evaluating this state
-//override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-//{
-//    
-//}
-
-// OnStateMove is called right after Animator.OnAnimatorMove()
-//override public void OnStateMove(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-//{
-//    // Implement code that processes and affects root motion
-//}
-
-// OnStateIK is called right after Animator.OnAnimatorIK()
-//override public void OnStateIK(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-//{
-//    // Implement code that sets up animation IK (inverse kinematics)
-//}
-
-private Vector3 GetRunawayPosition(Animator anim)
+    // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
+    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        animator.SetBool("IsRunningAway", false);
+    }
+
+    // OnStateMove is called right after Animator.OnAnimatorMove()
+    //override public void OnStateMove(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    //{
+    //    // Implement code that processes and affects root motion
+    //}
+
+    // OnStateIK is called right after Animator.OnAnimatorIK()
+    //override public void OnStateIK(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    //{
+    //    // Implement code that sets up animation IK (inverse kinematics)
+    //}
+
+    private Vector3 GetRunawayPosition(Animator anim)
+    {
+        //Si por lo que sea el objeto peligroso es NULL, huye en una dirección aleatoria
+        if(npc.DetectDanger() == null)
+        {
+            return npc.GetRandomPosition();
+        }
+
         //Calcular la direccion en la que se encuentra el objeto peligroso
         Vector3 direction = anim.transform.position - npc.DetectDanger().position;
         //Calcular rotacion aleatoria
