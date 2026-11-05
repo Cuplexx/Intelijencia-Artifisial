@@ -4,7 +4,7 @@ public class EnemyShooter : MonoBehaviour
 {
     [Header("STATES")]
     [SerializeField] private PatrolState patrol;
-
+    [SerializeField] private CombatState combat;
     private StateMachine stateMachine;
 
     void Start()

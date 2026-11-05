@@ -11,24 +11,38 @@ public class PatrolState : State
     //Indice del punto de ruta actual
     private int wayPointsIndex;
 
+    private float idleTimer;
+
     public override void OnEnter()
     {
         //Iniciar el recorrido desde el primer waypoint
         wayPointsIndex = 0;
+
+        idleTimer = Random.Range(idleTimeInterval.x, idleTimeInterval.y);
         agent.SetDestination(wayPoints[wayPointsIndex].position);
     }
     public override void OnUpdate()
     {
         Vector3 direction = wayPoints[wayPointsIndex].position - agent.transform.position;
-        if(direction.sqrMagnitude <= agent.stoppingDistance)
+        direction.y = 0;
+        
+        if (direction.sqrMagnitude <= agent.stoppingDistance + 0.1f)
         {
-            wayPointsIndex ++;
-            //Si ha llegado al último punto, vuleve a empezar desde el primero.
-            if(wayPointsIndex >= wayPoints.Length)
+            //Timer para estar quieto
+            idleTimer -= Time.deltaTime;
+            //Cuando acaba el timer pasa al siguiente waypoint
+            if (idleTimer <= 0)
             {
-                wayPointsIndex = 0;
+                //Reiniciar el timer y pasar al siguiente punto.
+                idleTimer = Random.Range(idleTimeInterval.x, idleTimeInterval.y);
+                wayPointsIndex++;
+                //Si ha llegado al último punto, vuleve a empezar desde el primero.
+                if (wayPointsIndex >= wayPoints.Length)
+                {
+                    wayPointsIndex = 0;
+                }
+                agent.SetDestination(wayPoints[wayPointsIndex].position);
             }
-            agent.SetDestination(wayPoints[wayPointsIndex].position);
         }
     }
 
