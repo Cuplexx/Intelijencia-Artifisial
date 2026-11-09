@@ -4,13 +4,16 @@ using UnityEngine.AI;
 [System.Serializable]
 public class PatrolState : State
 {
+    [Header("MOVEMENT")]
     public NavMeshAgent agent;
     public Vector2 idleTimeInterval = new Vector2(2, 3);
     public Transform[] wayPoints;
 
+    [Header("DETECTION")]
     //Indice del punto de ruta actual
     private int wayPointsIndex;
-
+    public LayerMask detectionLayer;
+    public float detectionRange;
     private float idleTimer;
 
     public override void OnEnter()
@@ -44,8 +47,16 @@ public class PatrolState : State
                 agent.SetDestination(wayPoints[wayPointsIndex].position);
             }
         }
+        //Detectar objetivos continuamente
+        DetectTargets();
     }
 
-
-
+    void DetectTargets()
+    {
+        Collider[] targets = Physics.OverlapSphere(agent.transform.position, detectionRange, detectionLayer);
+        if (targets.Length > 0)
+        {
+            sm.ChangeState(stateToChange);
+        }
+    }
 }
