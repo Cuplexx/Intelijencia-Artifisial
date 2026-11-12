@@ -243,7 +243,7 @@ GameObject:
   - component: {fileID: 210108226}
   - component: {fileID: 210108225}
   - component: {fileID: 210108224}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -1327,6 +1327,14 @@ MonoBehaviour:
     attackRange: 6
     timeToAttack: 0.5
     rotationSpeed: 5
+  alert:
+    name: ALERT
+    hearingRange: 6
+    vissionAngle: 90
+    detectionLayers:
+      serializedVersion: 2
+      m_Bits: 8
+    agent: {fileID: 2038609965}
 --- !u!136 &2038609961
 CapsuleCollider:
   m_ObjectHideFlags: 0
