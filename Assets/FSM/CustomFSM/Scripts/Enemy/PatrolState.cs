@@ -24,7 +24,7 @@ public class PatrolState : State
         idleTimer = Random.Range(idleTimeInterval.x, idleTimeInterval.y);
         agent.SetDestination(wayPoints[wayPointsIndex].position);
     }
-    public override void OnUpdate()
+    public override TransitionType OnUpdate()
     {
         Vector3 direction = wayPoints[wayPointsIndex].position - agent.transform.position;
         direction.y = 0;
@@ -48,15 +48,12 @@ public class PatrolState : State
             }
         }
         //Detectar objetivos continuamente
-        DetectTargets();
-    }
-
-    void DetectTargets()
-    {
         Collider[] targets = Physics.OverlapSphere(agent.transform.position, detectionRange, detectionLayer);
         if (targets.Length > 0)
         {
-            sm.ChangeState(stateToChange);
+            return TransitionType.PlayerDetected;
         }
+
+        return TransitionType.None;
     }
 }

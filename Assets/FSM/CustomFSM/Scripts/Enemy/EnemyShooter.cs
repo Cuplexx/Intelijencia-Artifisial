@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class EnemyShooter : MonoBehaviour
@@ -6,6 +7,8 @@ public class EnemyShooter : MonoBehaviour
     [SerializeField] private PatrolState patrol;
     [SerializeField] private CombatState combat;
     [SerializeField] private AlertState alert;
+    [SerializeField] private FindCoversState findCover;
+
     private StateMachine stateMachine;
 
     void Start()
@@ -13,10 +16,14 @@ public class EnemyShooter : MonoBehaviour
         //Crear y guardar una máquina de essstados.
         stateMachine = new StateMachine();
         //Empezar en un estado
-        stateMachine.ChangeState(patrol);
-        //Asignar los estados a cambiar cuando se cumplan condiciones
-        alert.Setup(stateMachine, alert);
-        patrol.Setup(stateMachine,combat);
+        stateMachine.ChangeState(findCover);
+        //Configurar las transiciones entre estados
+        //Patrol -> Alert
+        stateMachine.AddTransition(patrol, alert, TransitionType.PlayerDetected);
+        //Alert -> Combat
+        stateMachine.AddTransition(alert, combat, TransitionType.PlayerDetected);
+        //Alert -> Patrol
+        stateMachine.AddTransition(alert, patrol, TransitionType.PlayerDetected);
     }
 
     void Update()
@@ -33,5 +40,7 @@ public class EnemyShooter : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, patrol.detectionRange);
         Gizmos.color = Color.aliceBlue;
         Gizmos.DrawWireSphere(transform.position, alert.hearingRange);
+        Gizmos.color = Color.cornflowerBlue;
+        Gizmos.DrawWireSphere(transform.position, findCover.searchRange);
     }
 }

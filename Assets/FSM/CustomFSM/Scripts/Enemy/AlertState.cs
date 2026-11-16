@@ -19,28 +19,30 @@ public class AlertState : State
         player = GameObject.FindWithTag("Player").transform;
         agent.SetDestination(player.position);        
     }
-    public override void OnUpdate()
-    {
-        
-        DetectPlayer();
-    }
-
-    void DetectPlayer()
+    public override TransitionType OnUpdate()
     {
         Collider[] targets = Physics.OverlapSphere(agent.transform.position, hearingRange);
-        if(targets.Length > 0)
+        if (targets.Length > 0)
         {
             //Calcula la direccion hacia el objetivo detectado (player)
             Vector3 dirToTarget = player.position - agent.transform.position;
             dirToTarget.y = 0;
-            //Calc7uar el producto escalar eentre la direccion a la que mira y donde está el objetivo
-            float dotProduct = Vector3.Dot(agent.transform.forward,dirToTarget.normalized);
+            //Calcular el producto escalar eentre la direccion a la que mira y donde está el objetivo
+            float dotProduct = Vector3.Dot(agent.transform.forward, dirToTarget.normalized);
             //Comprobar si está en su rango de vision
-            if(dotProduct >= Mathf.Cos(vissionAngle * .5f * Mathf.Deg2Rad))
+            if (dotProduct >= Mathf.Cos(vissionAngle * .5f * Mathf.Deg2Rad))
             {
-                //Si detecta al objetivo cambia de estado
-                sm.ChangeState(stateToChange);
+
+                return TransitionType.PlayerDetected;
             }
         }
+
+        //Si llega a la posicion donde vio al objetivo pero no lo detecta
+        if (agent.remainingDistance < agent.stoppingDistance + 0.1f)
+        {
+            return TransitionType.PlayerDetected;
+        }
+
+        return TransitionType.None;
     }
 }
