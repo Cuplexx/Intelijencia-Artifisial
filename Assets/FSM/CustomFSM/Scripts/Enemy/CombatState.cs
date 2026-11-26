@@ -13,6 +13,7 @@ public class CombatState : State
     public float timeToAttack = 0.5f;
     public float rotationSpeed = 5;
     private float attackTimer;
+    public EnemyShoot shoot;
 
 
     public override void OnEnter()
@@ -39,6 +40,12 @@ public class CombatState : State
         //Mirar hacia el objetivo
         LookAtPlayer(targetDir);
 
+        //Si se queda sin balas sale del estado con transicion SALIR DEL COMBATE
+        if(shoot.currentAmmo <= 0)
+        {
+            return TransitionType.OutOfCombat;
+        }
+
         return TransitionType.None;
     }
 
@@ -53,7 +60,7 @@ public class CombatState : State
         if(Time.time >= attackTimer)
         {
             attackTimer = Time.time + timeToAttack;
-            Debug.Log("PIOM PIUM");
+            shoot.ShootAtTarget(target);
         }
     }
 

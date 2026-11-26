@@ -1398,6 +1398,7 @@ GameObject:
   - component: {fileID: 2038609961}
   - component: {fileID: 2038609960}
   - component: {fileID: 2038609965}
+  - component: {fileID: 2038609966}
   m_Layer: 0
   m_Name: EnemyShooter
   m_TagString: Untagged
@@ -1432,7 +1433,7 @@ MonoBehaviour:
     detectionLayer:
       serializedVersion: 2
       m_Bits: 8
-    detectionRange: 10.24
+    detectionRange: 10.81
   combat:
     name: COMBAT
     agent: {fileID: 2038609965}
@@ -1440,6 +1441,7 @@ MonoBehaviour:
     attackRange: 6
     timeToAttack: 0.5
     rotationSpeed: 5
+    shoot: {fileID: 0}
   alert:
     name: ALERT
     hearingRange: 6
@@ -1450,7 +1452,7 @@ MonoBehaviour:
     agent: {fileID: 2038609965}
   findCover:
     name: COVER
-    searchRange: 20.5
+    searchRange: 22.5
     coverLayers:
       serializedVersion: 2
       m_Bits: 64
@@ -1458,6 +1460,13 @@ MonoBehaviour:
     agent: {fileID: 2038609965}
     minimumDotProduct: -0.5
     normalDisplacement: 2.5
+  recover:
+    name: RECOVER
+    recoverTimeInterval: {x: 2, y: 5}
+    transform: {fileID: 2038609964}
+    recoverySpeed: 2000
+    afterRecoverPrefab: {fileID: 919132149155446097, guid: 031d50ad15b504047b1d370fad5a1ece, type: 3}
+    shoot: {fileID: 2038609966}
 --- !u!136 &2038609961
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1577,6 +1586,22 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &2038609966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038609959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eae9c0775df3ee347806e4ccec3bd90d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
+  damage: 30
+  spread: {x: 0, y: 0, z: 0}
+  maxAmmo: 10
+  currentAmmo: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
