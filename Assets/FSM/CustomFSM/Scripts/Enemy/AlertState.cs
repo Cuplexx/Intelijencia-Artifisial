@@ -37,8 +37,11 @@ public class AlertState : State
             //Comprobar si está en su rango de vision
             if (dotProduct >= Mathf.Cos(vissionAngle * .5f * Mathf.Deg2Rad))
             {
-
-                return TransitionType.PlayerDetected;
+                if(IsTargetInSight(dirToTarget) == true)
+                {
+                    return TransitionType.PlayerDetected;
+                }
+                
             }
         }
 
@@ -53,7 +56,7 @@ public class AlertState : State
 
     bool IsTargetInSight(Vector3 dirToTarget)
     {
-        Debug.DrawRay(agent.transform.position + eyesPositionOffset, dirToTarget, Color.burlywood);
+        Debug.DrawRay(agent.transform.position + eyesPositionOffset, dirToTarget, Color.floralWhite);
         //El jugador es visible si el rayo que compruba obstaculos no detecta nada
         return !Physics.Raycast(agent.transform.position + eyesPositionOffset, dirToTarget.normalized, dirToTarget.magnitude, obstacleMask);
     }
