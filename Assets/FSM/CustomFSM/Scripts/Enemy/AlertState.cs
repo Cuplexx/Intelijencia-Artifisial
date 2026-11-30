@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Experimental.GlobalIllumination;
 
 [System.Serializable]
 public class AlertState : State
@@ -12,6 +13,10 @@ public class AlertState : State
     public LayerMask detectionLayers;
     public NavMeshAgent agent;
     private Transform player;
+
+    public LayerMask obstacleMask;
+    public Vector3 eyesPositionOffset;
+    
 
     public override void OnEnter()
     {
@@ -44,5 +49,12 @@ public class AlertState : State
         }
 
         return TransitionType.None;
+    }
+
+    bool IsTargetInSight(Vector3 dirToTarget)
+    {
+        Debug.DrawRay(agent.transform.position + eyesPositionOffset, dirToTarget, Color.burlywood);
+        //El jugador es visible si el rayo que compruba obstaculos no detecta nada
+        return !Physics.Raycast(agent.transform.position + eyesPositionOffset, dirToTarget.normalized, dirToTarget.magnitude, obstacleMask);
     }
 }
