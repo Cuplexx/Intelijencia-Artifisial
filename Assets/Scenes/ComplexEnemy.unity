@@ -711,10 +711,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComplexEnemy
   target: {fileID: 2072977770}
+  state: 0
   combatRange: 6.52
   rotationAroundValues: ecffffff14000000f6ffffff0a000000f1ffffff0f000000
   lookAtTargetSpeed: 4
   moveAroundTimeInterval: {x: 1.5, y: 2}
+  attackImpulseSpeed: 8
+  combatMovementSpeed: 1.5
+  attackStopDistance: 1.5
+  attackTimeInterval: {x: 4.5, y: 5}
 --- !u!195 &2099742259
 NavMeshAgent:
   m_ObjectHideFlags: 0
