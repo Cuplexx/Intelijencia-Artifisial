@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+using System.Xml.Serialization;
 using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.AI;
@@ -29,14 +31,20 @@ public class ComplexEnemy : MonoBehaviour
     [SerializeField] private float attackStopDistance = 1.5f;
     [SerializeField] private Vector2 attackTimeInterval = new Vector2(2, 3);
 
+    //Probabilidad de bloquear un ataque cuando lo detecta
+    [SerializeField] private float blockChance = .5f;
+
     private float timeToMoveAround;
     private float timeToAttack;
 
     private NavMeshAgent agent;
 
+    private PlayerAtackDetector attackDetector;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        attackDetector = GetComponent<PlayerAtackDetector>();
         //No queremos que el agente mire hacia donde se mueve mientras está en combate
         agent.updateRotation = false;
         agent.speed = combatMovementSpeed;
@@ -119,6 +127,26 @@ public class ComplexEnemy : MonoBehaviour
         state = EnemyState.Combat;
         agent.speed = combatMovementSpeed;
         timeToAttack = Time.time + Random.Range(attackTimeInterval.x, attackTimeInterval.y);
+    }
+
+    void DetectPlayerAttack()
+    {
+        //Comprueba si detecta algún ataque del jugador
+        bool attackDetected = attackDetector.Detect();
+        if(attackDetector == true)
+        {
+            TryBlockAttack();
+        }
+    }
+
+    void TryBlockAttack()
+    {
+        if(Random.Range(0f, 1f) <= blockChance)
+        {
+            Debug.Log("Te parreo tonoto JEJEJEJE >:D");
+            //Cambiamos el estado a BLOQUEANDO
+            state = EnemyState.Blocking;
+        }
     }
 
     private void OnDrawGizmos()
