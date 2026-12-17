@@ -36,4 +36,10 @@ public class SimplePlayer : MonoBehaviour
         movement.y = rb.linearVelocity.y;
         rb.linearVelocity = movement;
     }
+
+    //El enemigo es muy listo y sabe bloquear :C
+    public void GetBlocked()
+    {
+        anim.SetTrigger("Blocked");
+    }
 }

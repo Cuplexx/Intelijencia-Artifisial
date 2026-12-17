@@ -15,7 +15,7 @@ public class ComplexEnemy : MonoBehaviour
 {
     [SerializeField] private Transform target;
     [Header("COMBAT")]
-    [SerializeField] private EnemyState state;
+    public EnemyState state;
     //Distancia en la cual empieza a estar en rango de "combate" y moverse alrededor poco a poco
     [SerializeField] private float combatRange = 3;
     //Posibles valores de rotacion para calcular la posición alrededor del objetivo
