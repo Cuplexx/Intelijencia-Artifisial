@@ -41,11 +41,13 @@ public class ComplexEnemy : MonoBehaviour
 
     private PlayerAtackDetector attackDetector;
 
+    private Animator anim;
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         attackDetector = GetComponent<PlayerAtackDetector>();
         //No queremos que el agente mire hacia donde se mueve mientras está en combate
+        anim = GetComponent<Animator>();
         agent.updateRotation = false;
         agent.speed = combatMovementSpeed;
         timeToAttack = Time.time + Random.Range(attackTimeInterval.x, attackTimeInterval.y);
@@ -146,7 +148,15 @@ public class ComplexEnemy : MonoBehaviour
             Debug.Log("Te parreo tonoto JEJEJEJE >:D");
             //Cambiamos el estado a BLOQUEANDO
             state = EnemyState.Blocking;
+            //Activar la animación de bloqueo
+            anim.SetTrigger("Block");
         }
+    }
+
+    public void EndBlocking()
+    {
+        //Cambiamos el estado a COMBATE
+        state = EnemyState.Combat;
     }
 
     private void OnDrawGizmos()
