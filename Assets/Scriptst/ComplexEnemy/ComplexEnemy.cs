@@ -62,6 +62,7 @@ public class ComplexEnemy : MonoBehaviour
                  MoveAroundTarget();
                  LookAtTarget();
                 TryToAttack();
+                DetectPlayerAttack();
                 break;
 
             case EnemyState.Attacking:

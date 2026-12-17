@@ -13,7 +13,7 @@ public class PlayerHitBox : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         //si detecta a un ComplexEnemy intenta hacerte daño
-        if(TryGetComponent(out ComplexEnemy enemy))
+        if(other.TryGetComponent(out ComplexEnemy enemy))
         {
             //Si el enemigo esta bloqueadno comprueba si le ataca por la espalda o no
             if(enemy.state == EnemyState.Blocking)
