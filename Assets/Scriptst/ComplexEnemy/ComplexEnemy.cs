@@ -61,8 +61,8 @@ public class ComplexEnemy : MonoBehaviour
             case EnemyState.Combat:
                  MoveAroundTarget();
                  LookAtTarget();
-                TryToAttack();
-                DetectPlayerAttack();
+                 TryToAttack();
+                 DetectPlayerAttack();
                 break;
 
             case EnemyState.Attacking:
@@ -121,7 +121,7 @@ public class ComplexEnemy : MonoBehaviour
         Vector3 attackDestination = transform.position + dirToTarget.normalized * attackStopDistance;
         agent.speed = attackImpulseSpeed;
         agent.SetDestination(attackDestination);
-        Invoke("EndAttack", 2);
+        anim.SetTrigger("Attack");
     }
 
     void EndAttack()
@@ -136,7 +136,7 @@ public class ComplexEnemy : MonoBehaviour
     {
         //Comprueba si detecta algún ataque del jugador
         bool attackDetected = attackDetector.Detect();
-        if(attackDetector == true)
+        if(attackDetected == true)
         {
             TryBlockAttack();
         }
@@ -158,6 +158,7 @@ public class ComplexEnemy : MonoBehaviour
     {
         //Cambiamos el estado a COMBATE
         state = EnemyState.Combat;
+        Attack();
     }
 
     private void OnDrawGizmos()
